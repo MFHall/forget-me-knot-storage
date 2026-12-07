@@ -98,6 +98,57 @@ nav.main-nav a.active { color: var(--gold-light); border-bottom: 2px solid var(-
   max-width: 650px;
   margin: 0 auto 28px;
 }
+
+.hero--photo {
+  position: relative;
+  background: var(--navy);
+  color: #fff;
+  border-bottom: none;
+  padding: 0;
+  min-height: 28rem;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.hero--photo .hero-media {
+  position: absolute;
+  inset: 0;
+}
+.hero--photo .hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+.hero--photo .hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(11, 34, 64, 0.2) 0%,
+    rgba(11, 34, 64, 0.4) 45%,
+    rgba(11, 34, 64, 0.82) 100%
+  );
+  pointer-events: none;
+}
+.hero--photo .container {
+  position: relative;
+  z-index: 1;
+  padding-top: 88px;
+  padding-bottom: 56px;
+}
+.hero--photo h1 { color: #fff; }
+.hero--photo p { color: #e8edf3; }
+.hero--photo .btn-secondary {
+  color: #fff;
+  border-color: #fff;
+  background: transparent;
+}
+.hero--photo .btn-secondary:hover {
+  background: #fff;
+  color: var(--navy);
+}
 .btn-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
 .btn {
   display: inline-block;
@@ -109,10 +160,8 @@ nav.main-nav a.active { color: var(--gold-light); border-bottom: 2px solid var(-
 }
 .btn-primary { background: var(--gold); color: var(--navy); }
 .btn-primary:hover { background: var(--gold-light); }
-.btn-secondary { background: transparent; color: #fff; border: 2px solid #fff; }
-.btn-secondary:hover { background: #fff; color: var(--navy); }
-.hero .btn-secondary { color: var(--navy); border-color: var(--navy); }
-.hero .btn-secondary:hover { background: var(--navy); color: #fff; }
+.btn-secondary { background: transparent; color: var(--navy); border: 2px solid var(--navy); }
+.btn-secondary:hover { background: var(--navy); color: #fff; }
 
 .btn-outline { background: transparent; color: var(--navy); border: 2px solid var(--navy); }
 .btn-outline:hover { background: var(--navy); color: #fff; }
@@ -265,8 +314,87 @@ footer .btn { margin: 8px 0 4px; }
 footer .btn-primary { color: var(--navy); }
 footer .btn-primary:hover { color: var(--navy); }
 
+/* ---------- Gallery ---------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+.gallery figure {
+  margin: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e3e8ee;
+  background: var(--navy);
+}
+.gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---------- Contact honeypot ---------- */
+form.contact-form { position: relative; }
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* ---------- Mobile nav ---------- */
+.nav-toggle { display: none; }
+.nav-toggle-bars {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 20px;
+  height: 14px;
+}
+.nav-toggle-bars span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: #fff;
+  border-radius: 1px;
+}
+.nav-toggle:focus-visible,
+nav.main-nav a:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
 @media (max-width: 640px) {
-  nav.main-nav { width: 100%; display: flex; justify-content: space-between; }
-  nav.main-nav a { margin-left: 0; }
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    background: transparent;
+    border: 2px solid var(--gold-light);
+    color: #fff;
+    border-radius: 6px;
+    padding: 8px 10px;
+    cursor: pointer;
+  }
+  .nav-toggle[aria-expanded="true"] {
+    background: var(--navy-light);
+  }
+  nav.main-nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    gap: 0;
+  }
+  nav.main-nav.is-open { display: flex; }
+  nav.main-nav a {
+    margin-left: 0;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.15);
+  }
   .hero h1 { font-size: 1.8rem; }
+  .hero--photo { min-height: 22rem; }
+  .hero--photo .container { padding-top: 56px; padding-bottom: 36px; }
 }

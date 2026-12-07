@@ -49,7 +49,14 @@
       <a href="index.html" class="brand">Forget Me Knot <span>Boat &amp; RV Storage</span></a>
       <div class="tagline">Kingston, Washington</div>
     </div>
-    <nav class="main-nav">
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="nav-toggle-bars" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+    <nav class="main-nav" id="site-nav">
       <a href="index.html" class="active">Home</a>
       <a href="rates.html">Rates &amp; Sizes</a>
       <a href="rules.html">Facility Info</a>
@@ -59,9 +66,15 @@
   </div>
 </header>
 
-<section class="hero">
+<section class="hero hero--photo">
+  <div class="hero-media">
+    <picture>
+      <source type="image/webp" srcset="images/hero-lot.webp">
+      <img src="images/hero-lot.jpg" alt="Boats, RVs, and trailers parked in outdoor spaces at Forget Me Knot in Kingston, WA" width="1400" height="788" fetchpriority="high">
+    </picture>
+  </div>
+  <div class="hero-overlay" aria-hidden="true"></div>
   <div class="container">
-    <img src="assets/forget-me-knot-banner.png" alt="Forget Me Knot — Secure Boat &amp; RV Storage, (360) 865-2751" class="hero-banner" width="2000" height="800" fetchpriority="high">
     <h1>Secure Boat, RV &amp; Vehicle Storage in Kingston, WA</h1>
     <p>Uncovered storage spaces up to 50 feet for boats, RVs, passenger vehicles, semi trucks, and trailers. Locked gate and security cameras keep your property safe.</p>
     <div class="btn-group">
@@ -160,6 +173,7 @@
     <p>&copy; <span id="year"></span> Forget Me Knot Boat &amp; RV Storage. All rights reserved.</p>
   </div>
 </footer>
+<script src="js/nav.js" defer></script>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
