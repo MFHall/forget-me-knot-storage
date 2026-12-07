@@ -19,7 +19,14 @@
       <a href="index.html" class="brand">Forget Me Knot <span>Boat &amp; RV Storage</span></a>
       <div class="tagline">Kingston, Washington</div>
     </div>
-    <nav class="main-nav">
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="nav-toggle-bars" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+    <nav class="main-nav" id="site-nav">
       <a href="index.html">Home</a>
       <a href="rates.html" class="active">Rates &amp; Sizes</a>
       <a href="rules.html">Facility Info</a>
@@ -73,8 +80,8 @@
         </tr>
         <tr>
           <td>46 ft &ndash; 50 ft</td>
-          <td>$240 / month</td
-        <tr>                            
+          <td>$240 / month</td>
+        </tr>
       </tbody>
     </table>
     <p style="margin-top:20px; text-align:center;">Rates and availability can change. Call <a href="tel:+13608652751">(360) 865-2751</a> for the latest pricing and to reserve a space.</p>
@@ -119,6 +126,7 @@
     <p>&copy; <span id="year"></span> Forget Me Knot Boat &amp; RV Storage. All rights reserved.</p>
   </div>
 </footer>
+<script src="js/nav.js" defer></script>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>

@@ -19,7 +19,14 @@
       <a href="index.html" class="brand">Forget Me Knot <span>Boat &amp; RV Storage</span></a>
       <div class="tagline">Kingston, Washington</div>
     </div>
-    <nav class="main-nav">
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="nav-toggle-bars" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+    <nav class="main-nav" id="site-nav">
       <a href="index.html">Home</a>
       <a href="rates.html">Rates &amp; Sizes</a>
       <a href="rules.html">Facility Info</a>
@@ -58,12 +65,11 @@
       </div>
     </div>
 
-    <!--
-      This form submits via mailto as a placeholder so it works with zero setup.
-      To capture leads automatically, connect a form service (e.g. Formspree,
-      Netlify Forms) and replace the form "action"/"method" below.
-    -->
-    <form class="contact-form" action="mailto:ForgetMeKnotBoatRV@gmail.com" method="post" enctype="text/plain">
+    <form class="contact-form" name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="thank-you.html">
+      <input type="hidden" name="form-name" value="contact">
+      <p class="honeypot">
+        <label>Leave this field empty <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label>
+      </p>
       <div>
         <label for="name">Name</label>
         <input type="text" id="name" name="name" required>
@@ -97,6 +103,7 @@
     <p>&copy; <span id="year"></span> Forget Me Knot Boat &amp; RV Storage. All rights reserved.</p>
   </div>
 </footer>
+<script src="js/nav.js" defer></script>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
