@@ -1,0 +1,45 @@
+# Static site published from the repository root.
+[build]
+  publish = "."
+
+# Pretty URLs is already enabled on this Netlify site and rewrites
+# /rates.html -> /rates (and the same for the other pages). Keep that
+# convention so clean URLs stay canonical.
+[build.processing.html]
+  pretty_urls = true
+
+# The .html files exist in the publish directory, so these redirects must
+# be forced. Otherwise Netlify serves the file with HTTP 200 and the rule
+# never runs. Destinations use extensionless paths only — do not redirect
+# between trailing-slash variants, which Netlify treats as the same URL
+# and would loop.
+
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/rates.html"
+  to = "/rates"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/rules.html"
+  to = "/rules"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact.html"
+  to = "/contact"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/thank-you.html"
+  to = "/thank-you"
+  status = 301
+  force = true
