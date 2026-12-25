@@ -4,12 +4,15 @@ Static website for **Forget Me Knot Boat & RV Storage**, Kingston, WA.
 Domain: `forgetmeknotboatandrvstorage.com`
 
 ## Contents
-- `index.html` — Home page
-- `rates.html` — Rates & space sizes
-- `rules.html` — Facility info & hours
-- `contact.html` — Contact form, map, and details
+- `index.html` — Home page (`/`)
+- `rates.html` — Rates & space sizes (`/rates`)
+- `rules.html` — Facility info & hours (`/rules`)
+- `contact.html` — Contact form, map, and details (`/contact`)
+- `thank-you.html` — Form confirmation (`/thank-you`, `noindex, nofollow`)
 - `css/style.css` — Shared styling (navy/gold theme, mobile-responsive)
 - `robots.txt`, `sitemap.xml` — SEO basics
+- `netlify.toml` — Pretty URLs plus 301s from `.html` paths to the canonical clean URLs
+- `favicon.ico`, `favicon.svg` — Site icons
 
 ## Business details used
 - Address: 7810 NE Ecology Rd, Kingston, WA 98346
@@ -37,8 +40,7 @@ referenced from `css/style.css` and the `image` field in `index.html`).
    the `<form>` tag in `contact.html`.
 
 ## Local preview
-Open `index.html` directly in a browser, or serve the folder with any static
-file server, e.g.:
+Serve the folder with a static file server so the clean URLs resolve, e.g.:
 
 ```
 npx serve forget-me-knot-storage
